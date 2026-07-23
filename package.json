@@ -1,0 +1,47 @@
+{
+  "name": "control-panel-os",
+  "version": "0.1.0",
+  "description": "A tactile control-panel design system for React — knobs, ruler sliders, segmented controls, switches, and panel primitives. Self-contained CSS, light + dark.",
+  "type": "module",
+  "license": "MIT",
+  "author": "joydeeproni",
+  "keywords": ["react", "design-system", "ui", "knob", "slider", "control-panel", "components"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joydeeproni/control-panel-os.git"
+  },
+  "sideEffects": ["**/*.css"],
+  "files": ["dist"],
+  "main": "./dist/control-panel-os.cjs",
+  "module": "./dist/control-panel-os.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/control-panel-os.js",
+      "require": "./dist/control-panel-os.cjs"
+    },
+    "./styles.css": "./dist/control-panel-os.css"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && vite build",
+    "dev": "vite build --watch",
+    "demo": "npm --prefix demo run dev",
+    "demo:install": "npm --prefix demo install",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vite-plugin-dts": "^4.4.0"
+  }
+}

@@ -1,0 +1,157 @@
+/* Control Panel OS — self-contained styles. Import once:
+   import 'control-panel-os/styles.css'
+   Theme by setting data-theme="light" | "dark" on any ancestor (defaults to the
+   OS preference). Override --cpos-primary to rebrand. */
+
+:where(.cpos, [data-cpos]) {
+  --cpos-bg: #ffffff;
+  --cpos-fg: #18181b;
+  --cpos-muted: #f1f1f3;
+  --cpos-muted-fg: #71717a;
+  --cpos-card: #ffffff;
+  --cpos-border: rgb(0 0 0 / 0.10);
+  --cpos-input: rgb(0 0 0 / 0.14);
+  --cpos-primary: #705192;
+  --cpos-primary-fg: #ffffff;
+  --cpos-ring: #705192;
+  --cpos-radius: 12px;
+  --cpos-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(.cpos, [data-cpos]) {
+    --cpos-bg: #0e0e11;
+    --cpos-fg: #f4f4f5;
+    --cpos-muted: #26262b;
+    --cpos-muted-fg: #a1a1aa;
+    --cpos-card: #17171b;
+    --cpos-border: rgb(255 255 255 / 0.12);
+    --cpos-input: rgb(255 255 255 / 0.16);
+    --cpos-primary: #a889c9;
+    --cpos-primary-fg: #17171b;
+    --cpos-ring: #a889c9;
+  }
+}
+
+/* explicit theme overrides win over the media query, in both directions */
+:where([data-theme="light"]) {
+  --cpos-bg: #ffffff; --cpos-fg: #18181b; --cpos-muted: #f1f1f3; --cpos-muted-fg: #71717a;
+  --cpos-card: #ffffff; --cpos-border: rgb(0 0 0 / 0.10); --cpos-input: rgb(0 0 0 / 0.14);
+  --cpos-primary: #705192; --cpos-primary-fg: #ffffff; --cpos-ring: #705192;
+}
+:where([data-theme="dark"]) {
+  --cpos-bg: #0e0e11; --cpos-fg: #f4f4f5; --cpos-muted: #26262b; --cpos-muted-fg: #a1a1aa;
+  --cpos-card: #17171b; --cpos-border: rgb(255 255 255 / 0.12); --cpos-input: rgb(255 255 255 / 0.16);
+  --cpos-primary: #a889c9; --cpos-primary-fg: #17171b; --cpos-ring: #a889c9;
+}
+
+.cpos, .cpos * { box-sizing: border-box; }
+.cpos { color: var(--cpos-fg); font-family: var(--cpos-font); }
+
+/* ── Panel ─────────────────────────────────────────────────────────── */
+.cpos-panel {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  max-width: 100%;
+  background: var(--cpos-bg);
+  color: var(--cpos-fg);
+  border: 1px solid var(--cpos-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.cpos-panel__body { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+.cpos-panel__body > * + * { border-top: 1px solid var(--cpos-border); }
+.cpos-panel__footer { border-top: 1px solid var(--cpos-border); padding: 16px; }
+
+.cpos-section { padding: 16px; }
+.cpos-section__title { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--cpos-fg); }
+
+.cpos-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cpos-field + .cpos-field { margin-top: 12px; }
+.cpos-label { font-size: 14px; color: var(--cpos-muted-fg); }
+.cpos-value { font-size: 14px; font-weight: 500; color: var(--cpos-fg); font-variant-numeric: tabular-nums; }
+
+/* ── Button ────────────────────────────────────────────────────────── */
+.cpos-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1;
+  border-radius: 10px; border: 1px solid transparent; padding: 0 14px; height: 34px;
+  cursor: pointer; user-select: none; white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+.cpos-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cpos-bg), 0 0 0 4px var(--cpos-ring); }
+.cpos-btn:disabled { opacity: .5; cursor: default; }
+.cpos-btn--primary { background: var(--cpos-primary); color: var(--cpos-primary-fg); }
+.cpos-btn--primary:hover:not(:disabled) { filter: brightness(1.08); }
+.cpos-btn--outline { border-color: var(--cpos-input); background: var(--cpos-bg); color: var(--cpos-fg); }
+.cpos-btn--outline:hover:not(:disabled) { background: var(--cpos-muted); }
+.cpos-btn--ghost { background: transparent; color: var(--cpos-muted-fg); }
+.cpos-btn--ghost:hover:not(:disabled) { background: var(--cpos-muted); color: var(--cpos-fg); }
+.cpos-btn--secondary { background: var(--cpos-muted); color: var(--cpos-fg); }
+.cpos-btn--secondary:hover:not(:disabled) { filter: brightness(0.97); }
+.cpos-btn--icon { width: 34px; padding: 0; }
+.cpos-btn--sm { height: 28px; font-size: 12px; padding: 0 10px; }
+.cpos-btn--sm.cpos-btn--icon { width: 28px; padding: 0; }
+
+/* ── Segmented ─────────────────────────────────────────────────────── */
+.cpos-segmented {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  gap: 4px; padding: 4px; border-radius: 12px; background: var(--cpos-muted); width: 100%;
+}
+.cpos-segmented__item {
+  font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1;
+  border: none; border-radius: 8px; padding: 7px 8px; cursor: pointer;
+  color: var(--cpos-muted-fg); background: transparent;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.cpos-segmented__item:hover { color: var(--cpos-fg); }
+.cpos-segmented__item[aria-pressed="true"] {
+  background: var(--cpos-bg); color: var(--cpos-fg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.10);
+}
+
+/* ── Switch ────────────────────────────────────────────────────────── */
+.cpos-switch {
+  position: relative; display: inline-flex; align-items: center;
+  width: 36px; height: 20px; border-radius: 999px; border: none;
+  background: var(--cpos-input); cursor: pointer; padding: 0; flex: none;
+  transition: background-color .18s ease;
+}
+.cpos-switch[aria-checked="true"] { background: var(--cpos-primary); }
+.cpos-switch:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cpos-bg), 0 0 0 4px var(--cpos-ring); }
+.cpos-switch__thumb {
+  position: absolute; left: 2px; width: 16px; height: 16px; border-radius: 999px;
+  background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform .18s cubic-bezier(.2,.8,.2,1);
+}
+.cpos-switch[aria-checked="true"] .cpos-switch__thumb { transform: translateX(16px); }
+
+/* ── Slider (ruler style) ──────────────────────────────────────────── */
+.cpos-slider { position: relative; display: flex; align-items: center; width: 100%; height: 28px; touch-action: none; user-select: none; }
+.cpos-slider--disabled { opacity: .5; pointer-events: none; }
+.cpos-slider__track {
+  position: relative; flex: 1; height: 28px; border-radius: 10px; overflow: hidden;
+  background: var(--cpos-muted);
+}
+.cpos-slider__fill { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--cpos-primary) 22%, transparent); }
+.cpos-slider__ticks {
+  position: absolute; inset: 8px 0; pointer-events: none; opacity: .7;
+  background-image: repeating-linear-gradient(90deg, var(--cpos-border) 0 1px, transparent 1px calc(100% / 9));
+}
+.cpos-slider__thumb {
+  position: absolute; top: 50%; width: 6px; height: 20px; border-radius: 999px;
+  background: var(--cpos-primary); box-shadow: 0 1px 2px rgb(0 0 0 / 0.20);
+  transform: translate(-50%, -50%);
+}
+.cpos-slider:focus-visible { outline: none; }
+.cpos-slider:focus-visible .cpos-slider__thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--cpos-ring) 35%, transparent); }
+
+/* ── Knob ──────────────────────────────────────────────────────────── */
+.cpos-knob-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.cpos-knob-value { font-size: 12px; font-weight: 500; color: var(--cpos-fg); font-variant-numeric: tabular-nums; }
+.cpos-knob {
+  position: relative; border-radius: 999px; cursor: ns-resize; touch-action: none; user-select: none;
+}
+.cpos-knob:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cpos-bg), 0 0 0 4px var(--cpos-ring); }
+.cpos-knob svg { display: block; width: 100%; height: 100%; }
