@@ -15,6 +15,18 @@ export type { SliderProps } from './components/Slider'
 export { Knob } from './components/Knob'
 export type { KnobProps } from './components/Knob'
 
+export { TextInput } from './components/TextInput'
+export type { TextInputProps } from './components/TextInput'
+
+export { Stepper } from './components/Stepper'
+export type { StepperProps } from './components/Stepper'
+
+export { Dropzone } from './components/Dropzone'
+export type { DropzoneProps } from './components/Dropzone'
+
+export { ImageSlot } from './components/ImageSlot'
+export type { ImageSlotProps, SlotImage } from './components/ImageSlot'
+
 export { Panel, PanelBody, PanelFooter, PanelSection, PanelField } from './components/Panel'
 
 export { cn } from './lib/cn'

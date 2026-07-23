@@ -147,6 +147,49 @@
 .cpos-slider:focus-visible { outline: none; }
 .cpos-slider:focus-visible .cpos-slider__thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--cpos-ring) 35%, transparent); }
 
+/* ── Text input ────────────────────────────────────────────────────── */
+.cpos-input {
+  width: 100%; font-family: inherit; font-size: 12px; color: var(--cpos-fg);
+  background: var(--cpos-bg); border: 1px solid var(--cpos-input); border-radius: 8px;
+  padding: 0 8px; height: 30px; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.cpos-input::placeholder { color: var(--cpos-muted-fg); }
+.cpos-input:focus-visible { outline: none; border-color: transparent; box-shadow: 0 0 0 2px var(--cpos-bg), 0 0 0 4px var(--cpos-ring); }
+.cpos-input:disabled { opacity: .5; cursor: not-allowed; }
+.cpos-input--mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.cpos-input--sm { height: 24px; font-size: 11px; border-radius: 6px; }
+
+/* ── Stepper ───────────────────────────────────────────────────────── */
+.cpos-stepper { display: inline-flex; align-items: center; gap: 8px; }
+.cpos-stepper__value { min-width: 24px; text-align: center; font-size: 14px; color: var(--cpos-fg); font-variant-numeric: tabular-nums; }
+
+/* ── Dropzone ──────────────────────────────────────────────────────── */
+.cpos-dropzone {
+  display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  width: 100%; padding: 18px 12px; border: 1px dashed var(--cpos-input); border-radius: 12px;
+  background: transparent; color: var(--cpos-muted-fg); font-size: 13px; font-family: inherit; cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.cpos-dropzone:hover, .cpos-dropzone[data-drag="true"] { background: var(--cpos-muted); color: var(--cpos-fg); border-color: var(--cpos-ring); }
+.cpos-dropzone:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--cpos-bg), 0 0 0 4px var(--cpos-ring); }
+
+/* ── Image slot ────────────────────────────────────────────────────── */
+.cpos-slot {
+  display: flex; align-items: flex-start; gap: 8px; padding: 6px; border-radius: 12px;
+  border: 1px solid var(--cpos-border); background: var(--cpos-card);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.cpos-slot--empty { border-style: dashed; background: transparent; cursor: pointer; }
+.cpos-slot--drag { border-color: var(--cpos-ring); background: var(--cpos-muted); }
+.cpos-slot__thumb { width: 48px; height: 36px; flex: none; border-radius: 6px; overflow: hidden; background: var(--cpos-muted); }
+.cpos-slot__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cpos-slot__body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.cpos-slot__name { font-size: 12px; font-weight: 500; color: var(--cpos-fg); }
+.cpos-slot__meta { font-size: 11px; color: var(--cpos-muted-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cpos-slot__actions { display: flex; gap: 2px; }
+.cpos-slot__action { border: none; background: transparent; color: var(--cpos-muted-fg); cursor: pointer; border-radius: 6px; padding: 4px; font-size: 12px; line-height: 1; }
+.cpos-slot__action:hover { color: var(--cpos-fg); background: var(--cpos-muted); }
+
 /* ── Knob ──────────────────────────────────────────────────────────── */
 .cpos-knob-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
 .cpos-knob-value { font-size: 12px; font-weight: 500; color: var(--cpos-fg); font-variant-numeric: tabular-nums; }
