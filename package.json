@@ -24,11 +24,12 @@
     "./styles.css": "./dist/control-panel-os.css"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && vite build",
+    "build": "vite build && tsc -p tsconfig.build.json",
     "dev": "vite build --watch",
     "demo": "npm --prefix demo run dev",
     "demo:install": "npm --prefix demo install",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "react": ">=18",
